@@ -1,0 +1,12 @@
+Build the Founder Panel — enterprise dark cockpit UI (Next.js 15 + React 19 + TypeScript + Tailwind CSS 4 + Geist).
+
+Design tokens: bg:#000 surface:#0a0a0a border:#27272a text:#fafafa accent:#0070f3
+Urgency: critical=#f43f5e(3px border+pulse) attention=#f59e0b(2px) info=#27272a(1px) ok=#10b981
+
+Build 4 components:
+1. NarrativeCard — urgency badge + Portuguese narrative title/body (never raw IDs) + collapsed ▸detalhes + CTA buttons
+2. CopilotRail — fixed right 280px, proactive messages with colored left-bar, input "Responda ao sistema…", collapses to 48px
+3. AlertLane — list of NarrativeCards, filter tabs Todos/Crítico/Atenção/Info
+4. PatchCard — collapsible, risk badge BAIXO/MÉDIO/ALTO, Aprovar/Rejeitar buttons
+
+Use mock data in Portuguese. Dark mode default. IP rules: OODA→"sistema de decisão", KCP→"orquestrador", kcb.action.*→"ação no navegador".

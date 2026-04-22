@@ -1,0 +1,47 @@
+id: kimera-governance
+version: 0.1.0
+specialist: governance
+
+capabilities:
+  - text
+  - hybrid
+no_particles: true
+no_voice: true
+
+model:
+  architecture: rdt
+  manager_size: 3b
+  manager_params: 130M  # weight-shared
+  manager_vram: 512MB
+  sub_agents:
+    - id: classifier-1.5b
+      size: 1.5b
+      runtime: airllm
+      vram: 64MB
+      purpose: schema_classification
+
+kcp:
+  mood_threshold: 0.70
+  governance_risk_max: 0.50
+  resource_offer: true
+
+boa:
+  halting_threshold: 0.80
+  n_max_loops: 4
+  phase_commits: true
+
+domains:
+  - schemas
+  - adrs
+  - lgpd
+  - gdpr
+  - versioning
+  - compliance
+
+training:
+  base_dataset: datasets/boa-commits/v1.0.0/brain_sync_error.jsonl
+  target_pairs: datasets/training-pairs/governance-3b-v1.jsonl
+  target_examples: 3500
+  vast_gpu: rtx3090
+  estimated_cost: 0.50
+  estimated_time: 20min

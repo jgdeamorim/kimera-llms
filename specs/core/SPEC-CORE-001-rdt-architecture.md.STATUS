@@ -1,0 +1,5 @@
+STATUS: DEFERRED to Fase 4 (v1.0.0+)
+REASON: RDT from scratch requires $50K+ compute and months of research.
+        Fase 1 uses QLoRA on Qwen2.5 + BOA Rust wrapper (SPEC-CORE-002).
+        RDT is the evolution target, not the starting point.
+REVISIT: When governance-3b is in production AND dataset > 50K pairs.

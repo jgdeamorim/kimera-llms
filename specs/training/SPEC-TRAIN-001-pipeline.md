@@ -1,5 +1,5 @@
-# SPEC-TRAIN-001 — Kimera-LLM Training Pipeline
-# Version: 1.0.0 | Priority date: 2026-04-22
+# SPEC-TRAIN-001 — Training Pipeline (Fase 1: QLoRA Qwen2.5)
+# Version: 1.1.0 (realigned 2026-04-22) | Base: Qwen2.5 NOT RDT
 
 ═══════════════════════════════════════════════════════════════════
 §1. DATASET REQUIREMENTS (per specialist)

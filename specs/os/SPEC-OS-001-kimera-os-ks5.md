@@ -1,6 +1,6 @@
-# SPEC-OS-001 — Kimera-OS KS-5 Engineering Specification
+# SPEC-OS-001 — Kimera-OS KS-5 [DEFERRED — Fase 4+]
 # Version: 1.0.0 | Hardware: OVH KS-5 BYOL
-
+# Status: DEFERRED. Ubuntu on vs1/vs2 first. KS-5 after specialists stable.
 ═══════════════════════════════════════════════════════════════════
 §1. HARDWARE SPECIFICATION
 ═══════════════════════════════════════════════════════════════════

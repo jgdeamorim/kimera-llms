@@ -2,6 +2,9 @@
 # Version: 1.0.0 | Source: SPEC-019 + DISC-027
 # IP: #16 (KCP Protocol) + #18 (FLOW) + #22 (Resource Fed) + #27 (Mood)
 
+
+> ⚠️ **AMEND PENDING · SPEC-META-LLM-001 tenant integration** — este spec será atualizado para suportar tenancy multi-projeto (project_id + tenant_id + LoRA hierarchy L0-L3). Ver SPEC-META-LLM-001 §11.
+
 ═══════════════════════════════════════════════════════════════════
 §1. WIRE FORMAT (byte-exact)
 ═══════════════════════════════════════════════════════════════════

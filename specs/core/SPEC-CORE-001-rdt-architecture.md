@@ -2,6 +2,9 @@
 # Version: 1.0.0 | Priority date: 2026-04-22
 # Classification: PRIVATE — IP #15 (OODA-Fused Transformer)
 
+
+> ⚠️ **AMEND PENDING · SPEC-META-LLM-001 tenant integration** — este spec será atualizado para suportar tenancy multi-projeto (project_id + tenant_id + LoRA hierarchy L0-L3). Ver SPEC-META-LLM-001 §11.
+
 ═══════════════════════════════════════════════════════════════════
 §1. MATHEMATICAL FOUNDATION
 ═══════════════════════════════════════════════════════════════════

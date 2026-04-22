@@ -2,6 +2,9 @@
 # Version: 1.0.0 | Target: governance-3b-v0.1.0
 # Status: IMPLEMENTAR AGORA
 
+
+> ⚠️ **AMEND PENDING · SPEC-META-LLM-001 tenant integration** — este spec será atualizado para suportar tenancy multi-projeto (project_id + tenant_id + LoRA hierarchy L0-L3). Ver SPEC-META-LLM-001 §11.
+
 ═══════════════════════════════════════════════════════════════════
 §1. DECISÃO ARQUITETURAL (realista)
 ═══════════════════════════════════════════════════════════════════

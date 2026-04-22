@@ -1,6 +1,9 @@
 # SPEC-TRAIN-001 — Training Pipeline (Fase 1: QLoRA Qwen2.5)
 # Version: 1.1.0 (realigned 2026-04-22) | Base: Qwen2.5 NOT RDT
 
+
+> ⚠️ **AMEND PENDING · SPEC-META-LLM-001 tenant integration** — este spec será atualizado para suportar tenancy multi-projeto (project_id + tenant_id + LoRA hierarchy L0-L3). Ver SPEC-META-LLM-001 §11.
+
 ═══════════════════════════════════════════════════════════════════
 §1. DATASET REQUIREMENTS (per specialist)
 ═══════════════════════════════════════════════════════════════════

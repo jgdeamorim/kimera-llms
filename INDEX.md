@@ -47,3 +47,14 @@
 | claude-design/session-001 | v1.0.0 | 1 session | Claude Design | ✅ |
 | synthetic/governance | v1.0.0 | TBD | OODA synthetic | pending |
 | training-pairs/governance-3b | v1.0.0 | TBD | compiled | pending |
+
+## Engineering Specs (spec-driven)
+
+| Spec | Lines | Description |
+|---|---|---|
+| [SPEC-CORE-001](specs/core/SPEC-CORE-001-rdt-architecture.md) | 416 | RDT math + Rust types + state machine + test vectors |
+| [SPEC-PROTO-001](specs/protocols/SPEC-PROTO-001-kcp-full.md) | 342 | KCP byte-exact format + Mood + FLOW + Resource Fed |
+| [SPEC-TRAIN-001](specs/training/SPEC-TRAIN-001-pipeline.md) | 203 | Dataset requirements + hyperparams + Vast.ai + eval |
+| [SPEC-OS-001](specs/os/SPEC-OS-001-kimera-os-ks5.md) | 272 | Alpine + embedded storage + LUKS2 + OTel + ISO build |
+
+**Total engineering documentation: 1,233 lines of spec-level detail**

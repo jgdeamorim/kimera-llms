@@ -1,0 +1,17 @@
+[core]
+  autocrlf = false
+  filemode = true
+
+[commit]
+  gpgsign = true
+  template = .git/commit_template.txt
+
+[tag]
+  gpgsign = true
+  forceSignAnnotated = true
+
+[push]
+  followTags = true
+
+[branch]
+  autosetuprebase = always

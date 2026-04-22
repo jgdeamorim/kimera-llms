@@ -1,0 +1,37 @@
+name: Kimera-LLM Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'v*.*.*-*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify GPG signature
+        run: |
+          gpg --verify HEAD
+          git log --show-signature -1
+
+      - name: Create release notes
+        run: |
+          echo "# Release $(git describe --tags)" > RELEASE.md
+          echo "**Signed by:** Jeferson Galote de Amorim" >> RELEASE.md
+          echo "**Date:** $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> RELEASE.md
+          git log $(git describe --tags --abbrev=0 HEAD^)..HEAD \
+            --pretty="- %s" >> RELEASE.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create $(git describe --tags) \
+            --title "Kimera-LLM $(git describe --tags)" \
+            --notes-file RELEASE.md \
+            --verify-tag

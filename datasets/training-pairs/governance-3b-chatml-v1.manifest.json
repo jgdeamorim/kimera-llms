@@ -1,0 +1,31 @@
+{
+  "source_jsonl": "/mnt/dados2/kimera-llms/datasets/synthetic/v1.0.0/governance-progesta-internal-v1.jsonl",
+  "target_jsonl": "/mnt/dados2/kimera-llms/datasets/training-pairs/governance-3b-chatml-v1.jsonl",
+  "format": "chatml",
+  "produced_by": "infra/train/convert_governance_to_chatml.py",
+  "spec": "SPEC-TRAIN-001 v1.1.0 §1.3 → HuggingFace chat template",
+  "rows_input": 10000,
+  "rows_output": 8120,
+  "skipped_empty": 0,
+  "skipped_negative": 1880,
+  "per_situation": {
+    "system_degraded": 1000,
+    "metric_anomaly_cpu": 1000,
+    "collection_switch": 1000,
+    "schema_validation_fail": 1000,
+    "startup_sequence": 1000,
+    "brain_sync_error": 1120,
+    "founder_input_text": 1000,
+    "new_pattern_learned": 1000
+  },
+  "per_complexity": {
+    "complex": 1585,
+    "medium": 4126,
+    "simple": 2409
+  },
+  "mean_training_weight": 0.857,
+  "sha256": "157732d950c559ac743f39e0297239db74dfdaf4dffafd16ba7669ab7e2780b5",
+  "size_bytes": 10265757,
+  "converted_at": "2026-04-22T20:10:28.148431+00:00",
+  "system_prompt_sha": "7c2f600335f5b9e1"
+}

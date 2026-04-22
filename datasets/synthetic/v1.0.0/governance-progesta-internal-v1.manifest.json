@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "specialist": "governance",
+  "tenant_id": "internal",
+  "project_id": "kimera-llms",
+  "dataset_name": "governance-progesta-internal-v1",
+  "stats": {
+    "seed": 20260422,
+    "total_pairs_pre_gates": 10000,
+    "total_pairs_final": 10000,
+    "per_situation_target": 1250,
+    "per_situation_emitted": {
+      "brain_sync_error": 1250,
+      "founder_input_text": 1250,
+      "collection_switch": 1250,
+      "metric_anomaly_cpu": 1250,
+      "new_pattern_learned": 1250,
+      "system_degraded": 1250,
+      "startup_sequence": 1250,
+      "schema_validation_fail": 1250
+    },
+    "per_source_emitted": {
+      "boa_commit": 596,
+      "synthetic": 9404
+    },
+    "real_examples_available": 596,
+    "gates": {
+      "input_count": 10000,
+      "output_count": 10000,
+      "dropped_empty": 0,
+      "truncated": 0,
+      "duplicates_rejected": 0,
+      "duplicate_rate": 0.0,
+      "situation_coverage": 8,
+      "gate_duplicate_rate_pass": true,
+      "gate_coverage_pass": true
+    },
+    "difficulty_mix": {
+      "simple": 0.3,
+      "medium": 0.5,
+      "complex": 0.2
+    },
+    "negative_ratio": 0.2,
+    "generated_at": "2026-04-22T19:56:15.682685+00:00",
+    "elapsed_seconds": 0.336,
+    "output_file": "/mnt/dados2/kimera-llms/datasets/synthetic/v1.0.0/governance-progesta-internal-v1.jsonl",
+    "sha256": "b3ec3356a3dd2777ed81726b92f77e8727f964f72e61fb7171d0fb8b98b0ffd7",
+    "size_bytes": 6698861
+  },
+  "produced_by": "infra/train/generate_governance_dataset.py",
+  "spec": "SPEC-TRAIN-001 v1.1.0 §1.1-1.4"
+}

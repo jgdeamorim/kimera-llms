@@ -1,0 +1,194 @@
+# [KIMERA SOVEREIGN SPECIFICATION UNIT — TEMPLATE v0.1.0]
+# ID: SPEC-SOVEREIGN-KIMERA
+# Version: 0.1.0 (ported + adapted from FULL-SPEC methodology v2.1.0)
+# Protocol: KIMERA-M2M (machine-to-machine spec contract)
+# Priority date: 2026-04-22
+# Classification: PRIVATE (IP-sensitive — kimera-llms repo)
+#
+# PATTERN ORIGIN: /mnt/dados2/full-spec/templates/spec_sovereign.yaml (FULL-SPEC
+# methodology, Founder-owned IP, co-architect Antigravity.Google — signed
+# protocol 2026-04-08). Port authorized as same-author cross-project pattern
+# reuse. This YAML does NOT write back to full-spec/ (separate governance scope).
+#
+# USAGE: every new Kimera SPEC starts with this frontmatter block; parser
+# kg_schema_v2.py extracts fields into kg_nodes document (root node) +
+# optional sub-nodes per §N section.
+
+---
+# ══════════════════════════════════════════════════════════════════════
+# §1. CORE IDENTITY & GOVERNANCE
+# ══════════════════════════════════════════════════════════════════════
+meta:
+  spec_id: "SPEC-XXX-XXX"                  # canonical ID (match filename)
+  spec_family: "core|meta|proto|train|os|audit|wave|builder"
+  title: ""                                # human-readable title
+  version: "0.1.0"                         # semver
+  vision_level: "STRATEGIC|TACTICAL|OPERATIONAL"
+  status: "DRAFT|ACTIVE|SUPERSEDED|DEPRECATED|PLACEHOLDER"
+  integrity_hash: "PENDING"                # SHA256 of canonical body (parser fills)
+  priority_date: "YYYY-MM-DD"              # IP priority lock date
+  classification: "PUBLIC|PROJECT-SECRET|FOUNDER-ONLY"
+  supersedes: null                         # spec_id | null
+  superseded_by: null                      # spec_id | null
+  mirror_spec: null                        # path to cross-repo mirror | null
+  mirror_sha256: null                      # hash of mirror at last sync | null
+  last_audit_date: "2026-04-22"
+  worktree:                                # provenance
+    repo: "kimera-llms|kimera|new-panel|full-spec"
+    branch: "main"
+    commit_sha_at_authoring: null
+
+# ══════════════════════════════════════════════════════════════════════
+# §2. HUMAN CONTEXT (Architectural Intent — block scalars preserved)
+# ══════════════════════════════════════════════════════════════════════
+context:
+  vision: |
+    High-level vision. What this component delivers, to whom, why now.
+    Why not the obvious alternative?
+  architect_notes: |
+    Non-obvious design decisions. Trade-offs taken (A over B + reason).
+    Known technical debt + side-effects worth flagging.
+  scope_in:
+    - "what this spec covers explicitly"
+  scope_out:
+    - "what this spec explicitly does NOT cover"
+
+# ══════════════════════════════════════════════════════════════════════
+# §3. RELATIONAL GRAPH (KG v2 · parser extracts as edges)
+# ══════════════════════════════════════════════════════════════════════
+relations:
+  vertical_hierarchy:
+    parent_spec: null                      # master/umbrella spec_id
+    parent_vision: null                    # PRD/ADR/briefing source
+    children_specs: []                     # specs this spec delegates to
+  horizontal_context:
+    peer_specs: []                         # list of spec_ids interacting
+    reachability_hops: 1                   # min hops to core infra
+    cross_repo: []                         # mirror/sync relationships
+  execution_flows:
+    flows: []                              # FLOW-IDs from flow_trace.yaml
+    critical_path: false                   # 80% use-case critical?
+  ip_claims: []                            # list of IP numbers (#10, #14, #17...)
+
+# ══════════════════════════════════════════════════════════════════════
+# §4. ARCHITECTURAL LOGIC (the "how" · deterministic)
+# ══════════════════════════════════════════════════════════════════════
+logic:
+  behavioral_rules:
+    - name: "rule_stable_id"               # identifier for cross-ref
+      rule: "deterministic behavior in one sentence"
+      reasoning: "architectural constraint this encodes"
+      validation_flow: null                # FLOW-ID trace if available
+  state_management:
+    initial_state: "IDLE"
+    transitions:
+      - from: "IDLE"
+        to: "PROCESSING"
+        trigger: "EVENT_NAME"
+        guards: []
+  dependencies:
+    - spec_id: "SPEC-YYY"
+      type: "MANDATORY|OPTIONAL|PEER"
+      reason: "why this dep exists"
+  invariants:                              # must remain true forever
+    - "statement that must always hold"
+
+# ══════════════════════════════════════════════════════════════════════
+# §5. MACHINE CONTRACTS (M2M · source of truth for code agent)
+# ══════════════════════════════════════════════════════════════════════
+contracts:
+  kind: "class|service|function|protocol|schema"
+  interface:
+    inputs:
+      - name: "param_name"
+        type: "string|int|object|bytes|stream"
+        constraints: ["NOT_NULL", "VALID_UUID", "LEN_LE_2048"]
+        description: "what the param represents"
+    outputs:
+      - name: "result"
+        type: "type"
+        side_effects: ["DB_MUTATION", "AUDIT_EVENT", "REDIS_PUBLISH"]
+  error_handling:
+    codes: ["INVALID_INPUT", "TIMEOUT", "AUTH_FAILURE", "TENANT_BOUNDARY"]
+    retry_policy: "NONE|BACKOFF_EXPONENTIAL|CIRCUIT_BREAKER"
+    idempotency_key_required: false
+  kcp_routing: null                        # KCP path if network-addressable
+
+# ══════════════════════════════════════════════════════════════════════
+# §6. KIMERA-SPECIFIC EXTENSIONS (not in full-spec original)
+# ══════════════════════════════════════════════════════════════════════
+kimera:
+  tenancy:                                 # SPEC-META-001 §2 hierarchy
+    project_id: "kimera-llms|kimera|progesta|..."
+    tenant_id: "internal|<tenant>"
+    scope: "tenant|cross-tenant|global"
+    data_residency: "br-south|eu-central|us-west|global"
+  governance:                              # SPEC-018 integration
+    l0_signature_required: false           # true = Founder Ed25519 gate
+    founder_approval_pending: true         # false after L0 signs
+    petreas_clauses_applicable: []         # list of SPEC-018 clauses
+  mts_lineage: null                        # if MTS specialist, URI here
+                                           # ex: "mts://kimera/3b/enterprise/v0.1.0"
+  boa_commit_emission: false               # does execution emit Phase Commits?
+  audit_event_prefix: null                 # prefix for audit chain emission
+
+# ══════════════════════════════════════════════════════════════════════
+# §7. OODA CONVERGENCE (quality metrics · replaces Técnica A proposal)
+# ══════════════════════════════════════════════════════════════════════
+audit:
+  metrics:
+    completeness: 0.00                     # C · 0-1, spec fills its promise
+    factuality: 0.00                       # F · 0-1, claims backed by evidence
+    implementability: 0.00                 # I · 0-1, can be built as described
+    uniqueness: 0.00                       # U · 0-1, differentiation vs art
+  quality_score: 0.00                      # weighted: 0.35C + 0.30F + 0.25I + 0.10U
+  last_scored_at: null
+  scored_by: null                          # claude | founder | automated_ci
+  founder_approval: false
+  founder_approval_at: null
+  founder_approval_sig: null               # Ed25519 when signed
+
+# ══════════════════════════════════════════════════════════════════════
+# §8. CROSS-REPO SYNC DISCIPLINE (if mirror exists)
+# ══════════════════════════════════════════════════════════════════════
+sync:
+  is_mirror: false                         # this is the mirror side?
+  pair_spec_id: null                       # other side spec_id
+  pair_sha256: null                        # other side hash at last sync
+  last_synced_at: null
+  ci_check: "ci/check-spec-sync.sh"        # enforces pair coherence
+
+# ══════════════════════════════════════════════════════════════════════
+# §9. LIFECYCLE + REVISION
+# ══════════════════════════════════════════════════════════════════════
+lifecycle:
+  created_at: null
+  created_by: null                         # founder | claude | automated
+  revisions:
+    - version: "0.1.0"
+      date: "YYYY-MM-DD"
+      author: "Jeferson + Claude Opus 4.7"
+      summary: "initial draft"
+      diff_from_prior: null
+
+---
+# ══════════════════════════════════════════════════════════════════════
+# § BODY (markdown below · human-readable spec content)
+# ══════════════════════════════════════════════════════════════════════
+# Body markdown starts here. Parser kg_schema_v2.py extracts §N sections
+# as sub-nodes keyed by heading regex. Pattern:
+#
+#   ═══════════════════════════════════════════════════════════
+#   §N. SECTION TITLE
+#   ═══════════════════════════════════════════════════════════
+#
+# or standard markdown `## §N. Title` / `### §N.X Subtitle`.
+#
+# Every §N becomes a sub_node with:
+#   - parent_node = this spec's root
+#   - heading = "§N. Title"
+#   - content_hash = SHA256(normalized section body)
+#   - cross_refs_in_section = extracted edges at section granularity
+#
+# ══════════════════════════════════════════════════════════════════════
+# [END OF SPEC-SOVEREIGN-KIMERA TEMPLATE v0.1.0]

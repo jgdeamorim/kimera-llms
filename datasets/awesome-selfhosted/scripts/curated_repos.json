@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "version": "v1.0.0",
+    "priority_date": "2026-04-22",
+    "curator": "Jeferson + Claude Opus 4.7",
+    "purpose": "Real flagship open-source apps that Brazilian agencies deliver to SMB clients. Training corpus for MTS Fleet specialists (Design / Code / Enterprise / Docs / Schema).",
+    "selection_criteria": [
+      "Production-ready in 2026",
+      "Active maintenance (commits last 3 months)",
+      "Relevant to agency→SMB client scenarios (CRM, ERP, helpdesk, docs, booking, billing, website)",
+      "Has strong architecture worth learning from (not just a wrapper around a DB)",
+      "Docker deploy available (agencies prefer this)",
+      "License: MIT / Apache / AGPL permitidas (no proprietary-only)"
+    ]
+  },
+  "design": {
+    "_description": "Frontend patterns + design systems + modern UI. For MTS-Design specialist training.",
+    "repos": [
+      {"name": "Directus",          "url": "https://github.com/directus/directus",              "reason": "Headless CMS with excellent admin UI. Design system + data modeling UI reference."},
+      {"name": "Cal.com",           "url": "https://github.com/calcom/cal.com",                 "reason": "Booking app. Best-in-class modern React/Next.js UI."},
+      {"name": "Plane",             "url": "https://github.com/makeplane/plane",                "reason": "Jira alternative. Modern UI · component library reference."},
+      {"name": "Appsmith",          "url": "https://github.com/appsmithorg/appsmith",           "reason": "Low-code UI builder. Shows how to compose dashboards."},
+      {"name": "Budibase",          "url": "https://github.com/Budibase/budibase",              "reason": "Low-code alternative. Different UI patterns."},
+      {"name": "NocoDB",            "url": "https://github.com/nocodb/nocodb",                  "reason": "Airtable alternative. Data-first UI."},
+      {"name": "Formbricks",        "url": "https://github.com/formbricks/formbricks",          "reason": "Typeform alternative. Form builder + survey UI patterns."},
+      {"name": "Rocket.Chat",       "url": "https://github.com/RocketChat/Rocket.Chat",         "reason": "Collaboration platform. Complex React UI · real-time patterns."},
+      {"name": "Umami",             "url": "https://github.com/umami-software/umami",           "reason": "Privacy analytics. Clean dashboard UI."}
+    ]
+  },
+  "code": {
+    "_description": "Backend patterns · auth · APIs · infra. For MTS-Code specialist training.",
+    "repos": [
+      {"name": "Supabase",          "url": "https://github.com/supabase/supabase",              "reason": "Postgres BaaS. Auth + realtime + storage reference architecture."},
+      {"name": "Appwrite",          "url": "https://github.com/appwrite/appwrite",              "reason": "BaaS in PHP. Alternative architecture pattern."},
+      {"name": "PocketBase",        "url": "https://github.com/pocketbase/pocketbase",          "reason": "SQLite backend in Go. Single-binary deploy pattern."},
+      {"name": "Hasura GraphQL",    "url": "https://github.com/hasura/graphql-engine",          "reason": "GraphQL over Postgres. Schema-to-API patterns."},
+      {"name": "PostgREST",         "url": "https://github.com/PostgREST/postgrest",            "reason": "REST over Postgres. Minimal backend pattern."},
+      {"name": "Authentik",         "url": "https://github.com/goauthentik/authentik",          "reason": "IdP/SSO. Auth patterns + SAML/OIDC reference."},
+      {"name": "Ory Kratos",        "url": "https://github.com/ory/kratos",                     "reason": "Identity API in Go. Cloud-native auth flows."},
+      {"name": "n8n",               "url": "https://github.com/n8n-io/n8n",                     "reason": "Workflow automation. Node execution engine patterns."},
+      {"name": "Medusa",            "url": "https://github.com/medusajs/medusa",                "reason": "Commerce backend. Module architecture · event-driven."}
+    ]
+  },
+  "enterprise": {
+    "_description": "Real business apps agencies deliver to SMB. For MTS-Enterprise specialist training.",
+    "repos": [
+      {"name": "ERPNext",           "url": "https://github.com/frappe/erpnext",                 "reason": "Full ERP (Frappe framework). Accounting + HR + CRM + stock. Real SMB ERP."},
+      {"name": "Dolibarr",          "url": "https://github.com/Dolibarr/dolibarr",              "reason": "Mid-size ERP/CRM. PHP · easy customization. Popular for BR agencies."},
+      {"name": "EspoCRM",           "url": "https://github.com/espocrm/espocrm",                "reason": "CRM focado em workflow · metadata-driven · customizável."},
+      {"name": "SuiteCRM",          "url": "https://github.com/salesagility/SuiteCRM",          "reason": "SugarCRM fork. Enterprise CRM patterns."},
+      {"name": "Krayin CRM",        "url": "https://github.com/krayin/laravel-crm",             "reason": "Laravel CRM. Modern PHP framework."},
+      {"name": "Chatwoot",          "url": "https://github.com/chatwoot/chatwoot",              "reason": "Customer support · omnichannel. Ruby on Rails · Vue UI."},
+      {"name": "Zammad",            "url": "https://github.com/zammad/zammad",                  "reason": "Helpdesk/ticketing. Ruby. Alternative arch vs Chatwoot."},
+      {"name": "Invoice Ninja",     "url": "https://github.com/invoiceninja/invoiceninja",      "reason": "Billing + invoicing. SMB-scale accounting."},
+      {"name": "Mautic",            "url": "https://github.com/mautic/mautic",                  "reason": "Marketing automation. Campaign engine patterns."},
+      {"name": "Kimai",             "url": "https://github.com/kimai/kimai",                    "reason": "Time tracking. Simpler business app reference."}
+    ]
+  },
+  "docs": {
+    "_description": "Knowledge management + wiki + docs. For MTS-Docs specialist training.",
+    "repos": [
+      {"name": "Outline",           "url": "https://github.com/outline/outline",                "reason": "Notion-alternative. React + Node. Modern collaborative docs."},
+      {"name": "BookStack",         "url": "https://github.com/BookStackApp/BookStack",         "reason": "Wiki with clear hierarchy. PHP · simple architecture."},
+      {"name": "Docmost",           "url": "https://github.com/docmost/docmost",                "reason": "Modern wiki. Realtime collaboration patterns."},
+      {"name": "AFFiNE",            "url": "https://github.com/toeverything/AFFiNE",            "reason": "Notion + Miro hybrid. Complex editor architecture."},
+      {"name": "Wiki.js",           "url": "https://github.com/Requarks/wiki",                  "reason": "Modern wiki (Node.js). Multi-storage backend pattern."}
+    ]
+  },
+  "schema": {
+    "_description": "Data modeling + schema management + analytics. For MTS-Schema specialist training.",
+    "repos": [
+      {"name": "Bytebase",          "url": "https://github.com/bytebase/bytebase",              "reason": "DB schema change management. Migration workflows."},
+      {"name": "Atlas",             "url": "https://github.com/ariga/atlas",                    "reason": "Schema-as-code migrations. Go · modern approach."},
+      {"name": "Metabase",          "url": "https://github.com/metabase/metabase",              "reason": "BI + analytics. Query builder UI + data modeling."},
+      {"name": "Datasette",         "url": "https://github.com/simonw/datasette",               "reason": "SQLite exposure. Pattern for data API."},
+      {"name": "Prisma",            "url": "https://github.com/prisma/prisma",                  "reason": "ORM + schema DSL. TypeScript-first data modeling."}
+    ]
+  }
+}

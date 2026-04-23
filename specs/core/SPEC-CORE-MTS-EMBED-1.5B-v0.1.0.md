@@ -1,14 +1,20 @@
 # SPEC-CORE-MTS-EMBED-1.5B — Kimera Mythos Embedder (Infrastructure Specialist)
-# Version: 0.1.0 | Priority date: 2026-04-22
-# Classification: PRIVATE · PLACEHOLDER · ROADMAP-ONLY
-# Supersedes: (new · infrastructure variant of MTS family)
+# Public positioning: text-Kimera-MTS-3-small (competes with OpenAI text-embedding-3-small)
+# Version: 0.2.0 | Priority date: 2026-04-22 (amended)
+# Classification: PRIVATE · ARCHITECTURE LOCKED · TRAINING-AUTHORIZED (task #171)
+# Supersedes: v0.1.0 (placeholder)
 # Depends: MTS-TEMPLATE-v0.1.0, SPEC-CORE-MTS-3B-v0.1.0, SPEC-META-LLM-001
 
+> 🔒 **HARD INVARIANT (v0.2.0 amendment 2026-04-22)** · Este embedder é
+> executado **100% local**. Queries, system prompts, rewrite requests,
+> training data e inference NUNCA transitam por API externa (Anthropic,
+> OpenAI, Cohere, qualquer SaaS LLM). Violação = deprecação imediata do
+> caminho inteiro. Ver `feedback_ip_leak_recurrent_pattern.md`.
 
-> ⚠️ **PLACEHOLDER SPEC** — não treinar. Roadmap-only. Training dispara
-> após MTS-3B enterprise validar gates G1-G9. Antes disso usar baseline
-> `intfloat/multilingual-e5-large` (1024d, fastembed local) via
-> `infra/memory/kg_schema_v2.py`.
+> 🎯 **PUBLIC POSITIONING** · Quando exposto a clientes/mercado, o embedder
+> usa nome público `text-Kimera-MTS-3-small` — posicionamento direto
+> contra `text-embedding-3-small` (OpenAI). Internal code-name
+> `MTS-EMBED-1.5B` permanece em SPECs, commits internos, registry.
 
 > ⚠️ **AMEND PENDING · SPEC-META-LLM-001 tenant integration** — mesmo que
 > MTS-3B, ganhará LoRA hierarchy L0-L3 + tenant-aware embedding streams
@@ -18,12 +24,15 @@
 §1. IDENTIDADE
 ═══════════════════════════════════════════════════════════════════
 
-  Nome canônico URI:    `mts://kimera/1.5b/embed/v0.1.0?schema=v1.0.0&scope=internal`
+  Nome canônico URI:    `mts://kimera/1.5b/embed/v0.2.0?schema=v1.0.0&scope=internal`
+  Nome público:         `text-Kimera-MTS-3-small` (competing vs OpenAI text-embedding-3-small)
   Família:              Kimera-MTS (Mythos Transformer Series · infrastructure tier)
   Arquitetura:          **Encoder-only** (distinct de MTS-3B/7B que são decoders)
-  Base candidata:       BGE-M3 · Qwen3-Embed-1.5B · Nomic-Embed-Text-v2 · E5-large
-                        (decisão pós-audit comparativa)
-  Primeiro variant:     `kimera-mts-embed-1.5b-v0.1.0`
+  Base LOCKED:          **nomic-ai/nomic-embed-text-v1.5** (768d · Matryoshka-trained)
+                        Rationale: (a) empiricamente provada +13% via Phase A 2026-04-22;
+                        (b) WordPiece 30K vocab permite custom-token injection sem retrain;
+                        (c) Matryoshka support grátis (256/512/768); (d) fastembed local ready.
+  Primeiro variant:     `kimera-mts-embed-1.5b-v0.2.0` (LoRA contrastive post-training)
   Specialty tier:       infrastructure-specialist (não domain-specialist)
 
   IP claims candidatos:
@@ -280,3 +289,63 @@
           PLACEHOLDER spec · roadmap-only · não treina ainda
           Substitui provisoriamente por intfloat/multilingual-e5-large baseline
           Trigger para ativação: MTS-3B enterprise passa G1-G9
+
+  v0.2.0  2026-04-22  Jeferson + Claude Opus 4.7 (amendment)
+          ARCHITECTURE LOCKED:
+          - Public name: text-Kimera-MTS-3-small (posicionamento mercado)
+          - Base LOCKED: nomic-ai/nomic-embed-text-v1.5 (dropped 3 other candidates)
+          - HARD INVARIANT: 100% local execution · zero external LLM API
+          - Haiku 4.5 query-rewrite path REMOVED (IP leak incident)
+          - Training authorized (Path B task #171 · 16-20h · $0.80)
+          - Companion spec SPEC-CORE-MTS-QUERY-REWRITER-v0.1.0 adicionada (§12)
+
+
+═══════════════════════════════════════════════════════════════════
+§12. COMPANION · QUERY REWRITER LOCAL (zero-API replacement for Haiku)
+═══════════════════════════════════════════════════════════════════
+
+Retrieval pipeline exige query rewriting para:
+  - Traduzir PT-BR → EN keywords (nomic English-primary)
+  - Expandir jargon/acrônimos semânticamente
+  - Rejeitar queries maliciosas/malformadas
+
+Versão 0.1.0 do pipeline usou Haiku 4.5 via gateway external (vazou IP).
+Versão 0.2.0 MUST rodar 100% local. Duas opções:
+
+§12.1 Opção A · reutilizar MTS-3B enterprise (existente)
+  URI: mts://kimera/3b/enterprise/v0.1.0
+  Interface: /v1/mts/rewrite → recebe query raw, retorna rewrite
+  Vantagem: modelo já planejado (tasks #161-167)
+  Desvantagem: 3B é grande para query rewrite (latência ~2-4s)
+  Uso: sidecar compartilhado com outras tasks enterprise
+
+§12.2 Opção B · modelo dedicado kimera-mts-query-rewriter-1b
+  URI: mts://kimera/1b/query-rewriter/v0.1.0
+  Interface: encoder-decoder pequeno treinado em (query, rewrite) pairs
+  Base: distill de Qwen2.5-1B + LoRA fine-tune
+  Dataset: 3-5K pairs sintéticos via MTS-3B enterprise (primeiro treinado),
+          curados manualmente para cobrir: EN↔PT-BR, jargon expansion,
+          query normalization
+  Vantagem: latência <500ms, sempre quente
+  Desvantagem: training run adicional ~$0.30 + 4-6h código
+
+Decisão pendente · escolhida em §12.3 após MTS-3B enterprise validado.
+
+§12.3 MIGRATION PATH (pós task #171 training)
+
+  Fase 0 · hoje (2026-04-22): nomic-768 raw (sem rewrite local) · acceptable
+  Fase 1 · pós-B1 #171 embedder training: text-Kimera-MTS-3-small substitui nomic
+  Fase 2 · pós-B2 #171 rewriter training: query rewriter local plugado
+  Fase 3 · opcional: distill §12.2 se MTS-3B proven too slow
+
+§12.4 Invariantes operacionais (NUNCA violar)
+
+  I1. Nenhum system prompt com vocab Kimera pode ir a API externa.
+      (Haiku prompt 2026-04-22 violou · não repetir).
+  I2. Nenhuma query do usuário contendo SPEC-IDs, acrônimos proprietários,
+      IP claims ou nomes internos pode chegar em API externa.
+  I3. Training data, LoRA weights, GGUF artifacts jamais em cloud managed ML.
+  I4. CI guard rejeita commits com vocab Kimera em commit messages se repo
+      tem chance de ir público.
+  I5. kimera-proxy audit chain registra todas requisições entre pipeline local
+      e qualquer bridge external. Inspector drawer (#H1) expõe isso.

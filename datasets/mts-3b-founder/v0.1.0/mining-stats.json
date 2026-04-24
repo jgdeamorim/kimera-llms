@@ -1,0 +1,14 @@
+{
+  "total_turns_processed": 11111,
+  "pairs_written": 10083,
+  "skipped_empty": 0,
+  "skipped_too_short": 729,
+  "skipped_too_long": 276,
+  "skipped_error_turn": 23,
+  "pair_yield_rate": 90.75,
+  "output_file": "/mnt/dados2/kimera-llms/datasets/mts-3b-founder/v0.1.0/draft-pairs.jsonl",
+  "output_size_bytes": 20020631,
+  "mined_at": "2026-04-24T00:16:14.953669+00:00",
+  "source": "claude_memory.founder_conversations",
+  "scope": "internal_kimera_only"
+}

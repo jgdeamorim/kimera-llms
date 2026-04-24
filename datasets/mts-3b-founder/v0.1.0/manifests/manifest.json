@@ -1,0 +1,28 @@
+{
+  "dataset_id": "mts-3b-founder-v0.1.0",
+  "version": "0.1.0",
+  "produced_at": "2026-04-24T00:26:17.694927+00:00",
+  "source": "claude_memory.founder_conversations (internal only)",
+  "scope": "internal_kimera_only",
+  "pairs": 4440,
+  "sha256": "c1556fab079247e364c125ca3f7eb0ee1484b0fc09184e5db50d11605bfa4039",
+  "size_mb": 10.31,
+  "dedup_pass": {
+    "exact_dups": 5454,
+    "near_dups": 189,
+    "final_yield": 44.03
+  },
+  "factuality_pass": {
+    "spec_refs_validity_pct": 61.24
+  },
+  "brand_pass": {
+    "pairs_with_zero_kimera_vocab_pct": 41.24,
+    "note": "Brand discipline is INFORMATIONAL · training data contém vocab Kimera intencionalmente (domain-trained)"
+  },
+  "balance_summary": {
+    "sessions": 11,
+    "anchor_median_chars": 249,
+    "positive_median_chars": 149
+  },
+  "next_step": "Founder review (task #189) · go/no-go pra Vast spend $0.50 (#186)"
+}

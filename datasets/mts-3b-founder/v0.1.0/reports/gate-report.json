@@ -1,0 +1,179 @@
+{
+  "ran_at": "2026-04-24T00:26:17.690265+00:00",
+  "input_file": "/mnt/dados2/kimera-llms/datasets/mts-3b-founder/v0.1.0/draft-pairs.jsonl",
+  "input_pairs": 10083,
+  "dedup": {
+    "exact_dups_removed": 5454,
+    "near_dups_removed": 189,
+    "similarity_threshold": 0.85
+  },
+  "factuality": {
+    "total_spec_refs": 178,
+    "valid_spec_refs": 109,
+    "validity_rate_pct": 61.24,
+    "top_missing_specs": [
+      [
+        "SPEC-META-001",
+        13
+      ],
+      [
+        "SPEC-NEW-PANEL-001",
+        8
+      ],
+      [
+        "SPEC-BUILDER-001",
+        6
+      ],
+      [
+        "SPEC-WAVE-L-001",
+        4
+      ],
+      [
+        "SPEC-DYNAMIC-KG-001",
+        2
+      ],
+      [
+        "SPEC-EVAL-001",
+        1
+      ],
+      [
+        "SPEC-TRAIN-002",
+        1
+      ],
+      [
+        "SPEC-CORE-003",
+        1
+      ],
+      [
+        "SPEC-ADOPT-001",
+        1
+      ],
+      [
+        "SPEC-RESEARCH-001",
+        1
+      ]
+    ]
+  },
+  "brand_discipline": {
+    "total_kimera_vocab_hits": 19689,
+    "pairs_with_zero_kimera_vocab": 1831,
+    "pairs_with_zero_pct": 41.24
+  },
+  "balance": {
+    "total_sessions": 11,
+    "top_sessions_count": [
+      [
+        "92bcd3da-d618-447e-8689-c4786f954b05",
+        1622
+      ],
+      [
+        "82895aae-52ad-47ab-900b-f678af0cea1a",
+        794
+      ],
+      [
+        "d0e82328-2fac-40a6-9b91-72de415c3a4d",
+        785
+      ],
+      [
+        "f3395868-0963-43f8-9b58-26b7b7e9bc3e",
+        287
+      ],
+      [
+        "d76cf968-7192-4cc9-ba66-bd3f75c693fd",
+        285
+      ],
+      [
+        "2c984c44-7d55-43b3-8cd8-ad4e1ad6eb5c",
+        190
+      ],
+      [
+        "e5a6a8c3-ee78-4041-8354-6f268a81e04c",
+        144
+      ],
+      [
+        "9d22dd9f-3d3f-42f6-88e6-305b73bdd8e4",
+        124
+      ],
+      [
+        "dcc8fa21-99b6-46b5-9b82-7da3d7052b69",
+        102
+      ],
+      [
+        "19747561-9f6a-4054-a2ca-67688bb31aee",
+        70
+      ]
+    ],
+    "top_topics": [
+      [
+        "_no_topic",
+        2069
+      ],
+      [
+        "kimera_llm",
+        809
+      ],
+      [
+        "particle",
+        795
+      ],
+      [
+        "secondbrain",
+        700
+      ],
+      [
+        "ooda",
+        630
+      ],
+      [
+        "proxy",
+        400
+      ],
+      [
+        "voice",
+        384
+      ],
+      [
+        "kg",
+        382
+      ],
+      [
+        "saas",
+        370
+      ],
+      [
+        "governance",
+        318
+      ],
+      [
+        "memory",
+        305
+      ],
+      [
+        "phase_1",
+        250
+      ],
+      [
+        "ip",
+        174
+      ]
+    ],
+    "anchor_len": {
+      "min": 10,
+      "median": 249,
+      "mean": 776,
+      "max": 7967
+    },
+    "positive_len": {
+      "min": 30,
+      "median": 149,
+      "mean": 846,
+      "max": 29492
+    }
+  },
+  "output": {
+    "file": "/mnt/dados2/kimera-llms/datasets/mts-3b-founder/v0.1.0/filtered-pairs.jsonl",
+    "pairs_count": 4440,
+    "size_bytes": 10808501,
+    "sha256": "c1556fab079247e364c125ca3f7eb0ee1484b0fc09184e5db50d11605bfa4039"
+  }
+}
